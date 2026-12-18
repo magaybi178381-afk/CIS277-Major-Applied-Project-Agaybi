@@ -46,7 +46,7 @@ Solo project. Student: Marc Agaybi. All files in src/, tests/, bench/, data/, do
 
 **Requirements:** a C++23 compiler (tested with g++ 13.3 on Linux) and Python 3 for the test script. No other dependencies, accounts or network access.
 
-Build and run (from the repository root):
+**Build and run (from the repository root):**
 
 g++ -std=c++23 -Wall -Wextra -pedantic -Isrc src/DispatchQueue.cpp src/Cli.cpp src/main.cpp -o deskqueue
 ./deskqueue data/rooms.csv
@@ -115,3 +115,13 @@ Lazy deletion: push a new entry on update and skip stale ones on take. It is sim
 **Limitations:** in memory only (no saving), single-threaded, IDs and counts are 32-bit unsigned numbers, no newlines inside locations, and the hash table uses more memory than the plain array of the lab. take has no undo.
 
 ## AI Use and Reflection
+**Tools and use:** Claude was used to propose the project idea, and assisted in drafting the first version of all the code in src/, tests/ and bench/, and the sample data.
+Most significant AI-generated components: DispatchQueue (the indexed heap and repair), the randomized oracle test, and the benchmark.
+**Accepted / changed / corrected / rejected: **Corrected: the first version of remove only sifted down. I tested a case where the last heap record is moved into a hole and outranks the hole's parent, saw the heap property break, and fixed it with repair, which sifts up or down as needed. I confirmed the test catches the bug by temporarily removing the fix and watching tests 2, 5 and 6 fail.
+Verification: I ran python run_tests.py (6/6), the mutation check described above, the demo transcript and the benchmark.
+**What I learned and still need to practice:** why remove needs sift-up as well as sift-down, and how to explain the hash index.
+## Sources and Credits
+Heap sift-down idea: course lesson "Heap Sort with Seven Numbers" and my Assignment 8 lab (RoomDispatch.cpp).
+Starter tie-breaking order: Assignments 6 and 7 (RoomRecord, case-sensitive location then ID).
+C++ standard library: std::vector, std::unordered_map, std::from_chars; the test and benchmark also use std::map, std::mt19937 and std::make_heap (benchmark baseline only).
+Sample data is invented.
