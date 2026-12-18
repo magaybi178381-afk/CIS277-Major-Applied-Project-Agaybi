@@ -83,3 +83,34 @@ std::optional<unsigned> DispatchQueue::update(unsigned id, unsigned openRequests
     repair(i);
     return old;
 }
+
+bool DispatchQueue::remove(unsigned id) {
+    const auto it = pos_.find(id);
+    if (it == pos_.end()) return false;
+    removeAt(it->second);
+    return true;
+}
+
+std::optional<Room> DispatchQueue::take() {
+    if (heap_.empty()) return std::nullopt;
+    return removeAt(0);
+}
+
+const Room* DispatchQueue::peek() const {
+    return heap_.empty() ? nullptr : &heap_.front();
+}
+
+const Room* DispatchQueue::find(unsigned id) const {
+    const auto it = pos_.find(id);
+    return it == pos_.end() ? nullptr : &heap_[it->second];
+}
+
+bool DispatchQueue::valid() const {
+    if (pos_.size() != heap_.size()) return false;
+    for (std::size_t i = 0; i < heap_.size(); ++i) {
+        const auto it = pos_.find(heap_[i].id);
+        if (it == pos_.end() || it->second != i) return false;
+        if (i > 0 && before(heap_[i], heap_[(i - 1) / 2])) return false;
+    }
+    return true;
+}
