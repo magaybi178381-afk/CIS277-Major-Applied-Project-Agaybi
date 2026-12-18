@@ -19,3 +19,13 @@
 3. Algorithm analysis: complexity argument plus a measured benchmark.
 
 **Nontrivial component:** DispatchQueue (src/DispatchQueue.cpp), an indexed max-heap where every swap also updates the index. update and remove repair the heap by sifting up or down as needed.
+
+**Success criteria:**
+
+After every operation the heap property and the ID-to-index map are both valid (checked by valid()).
+A 3000-operation randomized test (adds, updates, removes, takes) always agrees with a simple oracle, including ties.
+All invalid commands print ERROR: ... and leave the queue unchanged.
+update at n = 100,000 is at least 100x faster than the baseline (linear scan + full heap rebuild), measured.
+At least five documented tests pass from one command.
+
+**Milestones:** (1) plan, (2) indexed heap + unit checks, (3) CLI + CSV loading, (4) tests, (5) benchmark, (6) README, demo transcript and recorded walkthrough.
