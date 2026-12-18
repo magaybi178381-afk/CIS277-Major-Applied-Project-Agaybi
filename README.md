@@ -79,7 +79,7 @@ Run all tests with python run_tests.py (or python3 on macOS and Linux), from the
 5	Regression	heap [100,50,90,40,30,80,70]; remove the 40	heap stays valid; take 6 returns 100, 90, 80, 70, 50, 30	same	PASS
 6	Regression / changed input	3000 seeded random add/update/remove/take operations over IDs 0 to 199, counts 0 to 19 (many ties)	every result matches a simple oracle; valid() true after each step	same	PASS
 
-Final output: 6/6 tests passed.
+**Final output: 6/6 tests passed.**
 
 **Problem investigated:** when removing from the middle of a heap, the last record is moved into the hole. I suspected it can outrank the hole's parent, so repairing only downward would be wrong. Test 5 builds exactly that case (the 70 replaces the 40 under the 50). To check that the tests would notice, I temporarily changed repair to always sift down. Tests 2, 5 and 6 then failed (for example, "invariants broken at step 610" in the random test, and update 24 10 left room 10 on top). With the real repair, all pass, so the test can detect this bug.
 
