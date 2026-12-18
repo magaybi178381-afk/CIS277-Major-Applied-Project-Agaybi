@@ -44,3 +44,32 @@ void DispatchQueue::repair(std::size_t i) {
     else
         siftDown(i);
 }
+
+Room DispatchQueue::removeAt(std::size_t i) {
+    swapAt(i, heap_.size() - 1);
+    Room gone = std::move(heap_.back());
+    heap_.pop_back();
+    pos_.erase(gone.id);
+    if (i < heap_.size()) repair(i);
+    return gone;
+}
+
+bool DispatchQueue::assign(std::vector<Room> rooms) {
+    std::unordered_map<unsigned, std::size_t> index;
+    index.reserve(rooms.size());
+    for (std::size_t i = 0; i < rooms.size(); ++i)
+        if (!index.emplace(rooms[i].id, i).second) return false;
+    heap_ = std::move(rooms);
+    pos_ = std::move(index);
+    for (std::size_t i = heap_.size() / 2; i-- > 0;) siftDown(i);
+    return true;
+}
+
+bool DispatchQueue::add(Room room) {
+    if (pos_.contains(room.id)) return false;
+    const unsigned id = room.id;
+    heap_.push_back(std::move(room));
+    pos_.emplace(id, heap_.size() - 1);
+    siftUp(heap_.size() - 1);
+    return true;
+}
