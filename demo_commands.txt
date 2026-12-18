@@ -1,0 +1,12 @@
+load data/rooms.csv
+peek
+take 3
+update 24 10
+peek
+add 60,Writing Center,8
+remove 31
+take 2
+add 10,Library,1
+add 99,Lab,-5
+take 10
+size

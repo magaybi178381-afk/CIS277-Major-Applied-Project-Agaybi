@@ -1,0 +1,30 @@
+> load data/rooms.csv
+Loaded 7 rooms
+> peek
+10 | Library | 9
+> take 3
+10 | Library | 9
+11 | Cafeteria | 7
+52 | Media Center | 6
+> update 24 10
+Updated 24: 2 -> 10
+> peek
+24 | Computer Lab | 10
+> add 60,Writing Center,8
+Added 60
+> remove 31
+Removed 31
+> take 2
+24 | Computer Lab | 10
+60 | Writing Center | 8
+> add 10,Library,1
+Added 10
+> add 99,Lab,-5
+ERROR: request count must be a whole number
+> take 10
+40 | Advising | 4
+17 | Tutoring | 3
+10 | Library | 1
+No rooms waiting
+> size
+0

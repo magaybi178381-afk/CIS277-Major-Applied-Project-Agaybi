@@ -1,0 +1,5 @@
+updates per run: 1000
+n        indexed heap (ms)   scan + rebuild baseline (ms)   speedup
+1000      0.042386                 14.0765                      332.104x
+10000     0.05174                 172.18                      3327.79x
+100000    0.162008                 2103.51                      12984x
