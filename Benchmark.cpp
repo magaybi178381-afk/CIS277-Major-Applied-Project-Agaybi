@@ -12,3 +12,9 @@ bool before(const Room& a, const Room& b) {
     if (a.location != b.location) return a.location < b.location;
     return a.id < b.id;
 }
+
+double millis(std::chrono::steady_clock::time_point start) {
+    return std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
+}
+
+}  // namespace
