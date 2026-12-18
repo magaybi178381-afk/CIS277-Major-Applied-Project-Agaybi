@@ -141,3 +141,27 @@ bool randomizedAgainstOracle(std::string& why) {
 }
 
 }  // namespace
+
+int main() {
+    struct Case { const char* name; bool (*run)(std::string&); };
+    const Case cases[] = {
+        {"1 main workflow: load CSV, dispatch three", mainWorkflow},
+        {"2 normal: update raises and lowers priority", normalUpdate},
+        {"3 boundary: empty, zero requests, unsigned max ties", boundaryCases},
+        {"4 invalid input: 15 bad commands, state unchanged", invalidInput},
+        {"5 regression: remove that must sift up", removeNeedsSiftUp},
+        {"6 regression: 3000 random operations vs oracle", randomizedAgainstOracle},
+    };
+    int failed = 0;
+    for (const auto& c : cases) {
+        std::string why;
+        if (c.run(why)) {
+            std::cout << "PASS " << c.name << '\n';
+        } else {
+            ++failed;
+            std::cout << "FAIL " << c.name << " - " << why << '\n';
+        }
+    }
+    std::cout << (std::size(cases) - failed) << '/' << std::size(cases) << " tests passed\n";
+    return failed == 0 ? 0 : 1;
+}
