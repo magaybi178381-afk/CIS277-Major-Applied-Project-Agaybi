@@ -73,3 +73,13 @@ bool DispatchQueue::add(Room room) {
     siftUp(heap_.size() - 1);
     return true;
 }
+
+std::optional<unsigned> DispatchQueue::update(unsigned id, unsigned openRequests) {
+    const auto it = pos_.find(id);
+    if (it == pos_.end()) return std::nullopt;
+    const std::size_t i = it->second;
+    const unsigned old = heap_[i].openRequests;
+    heap_[i].openRequests = openRequests;
+    repair(i);
+    return old;
+}
