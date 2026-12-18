@@ -91,3 +91,53 @@ bool removeNeedsSiftUp(std::string& why) {
     return expectEqual(why, "order", run(q, "take 6"),
                        "1 | A | 100\n3 | A | 90\n6 | A | 80\n7 | A | 70\n2 | A | 50\n5 | A | 30\n");
 }
+
+bool randomizedAgainstOracle(std::string& why) {
+    std::mt19937 rng(12345);
+    const char* names[] = {"Library", "Lab", "Cafeteria", "library"};
+    DispatchQueue q;
+    std::map<unsigned, Room> oracle;
+    for (int step = 0; step < 3000; ++step) {
+        const unsigned id = rng() % 200;
+        const unsigned count = rng() % 20;
+        switch (rng() % 4) {
+        case 0: {
+            const Room room{id, names[rng() % 4], count};
+            if (q.add(room) != !oracle.contains(id)) { why = "add disagreed"; return false; }
+            oracle.emplace(id, room);
+            break;
+        }
+        case 1: {
+            const auto old = q.update(id, count);
+            if (old.has_value() != oracle.contains(id)) { why = "update disagreed"; return false; }
+            if (old) oracle[id].openRequests = count;
+            break;
+        }
+        case 2:
+            if (q.remove(id) != (oracle.erase(id) == 1)) { why = "remove disagreed"; return false; }
+            break;
+        default: {
+            const auto got = q.take();
+            if (oracle.empty()) {
+                if (got) { why = "take from empty returned a room"; return false; }
+                break;
+            }
+            auto best = oracle.begin();
+            for (auto it = oracle.begin(); it != oracle.end(); ++it)
+                if (earlier(it->second, best->second)) best = it;
+            if (!got || got->id != best->first) {
+                why = "take returned the wrong room at step " + std::to_string(step);
+                return false;
+            }
+            oracle.erase(best);
+        }
+        }
+        if (!q.valid() || q.size() != oracle.size()) {
+            why = "invariants broken at step " + std::to_string(step);
+            return false;
+        }
+    }
+    return true;
+}
+
+}  // namespace
